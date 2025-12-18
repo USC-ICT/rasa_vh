@@ -1,0 +1,268 @@
+flows:
+  begin_conv:
+    description: Start a conversation with the user
+    nlu_trigger:
+      - intent: "Hello"
+      - intent: "Hi"
+      - intent: "Hey"
+    steps:
+      - link: update_conv_status
+    
+  update_conv_status:
+    description: Flow to update the coversation status to True
+    steps:
+      - action: action_set_conv_active
+      - link: core_conversation
+
+  core_conversation:
+    description: Greet user & introduce yourself
+    if: "slots.conv_status is True"
+    steps:
+      # - collect: amount
+      - action: action_set_conv_active
+      - action: utter_greet
+      # - collect: username
+      #   reset_after_flow_ends: false
+      #   rejections:
+      #     - if: slots.username is None
+      #       utter: utter_username_fetch_error
+      # - action: utter_greet_user
+
+  ride_capabilities:
+    description: Flow describing the capabilities of the RIDE platform
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "What are the capabilities of the RIDE platform?"
+      - intent: "What are the features of RIDE?"
+      - intent: "What is RIDE capable of doing?"
+      - intent: "What can RIDE be used for?"
+    steps:
+      - action: utter_ride_capabilities
+
+  ride_intro:
+    description: Flow introducing the RIDE platform
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "What is RIDE?"
+      - intent: "Can you tell me a little about the RIDE platform?"
+      - intent: "What are some key features of RIDE?"
+    steps:
+      - action: utter_ride_intro
+  
+  ride_full_form:
+    description: Flow describing the abbreviation of RIDE
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "What does RIDE stand for?"
+      - intent: "What does RIDE mean?"
+    steps:
+      - action: utter_ride_abbreviation
+  
+  how_to_obtain_access:
+    description: Flow describing how to obtain access to the RIDE platform
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "How do I get access to RIDE?"
+      - intent: "How to access RIDE?"
+      - intent: "Do I need to sign-up to get access to RIDE?"
+    steps:
+      - action: utter_how_to_access
+  
+  vhtoolkit_intro:
+    description: Flow introducing the virtual human toolkit
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "What is the VH Toolkit?"
+      - intent: "What is the Virtual Human Toolkit?"
+      - intent: "Can you tell me more about the VH Toolkit?"
+      - intent: "Can you tell me more about the Virtual Human Toolkit?"
+    steps:
+      - action: utter_vhtoolkit_intro
+
+  vhtoolkit_access:
+    description: Flow describing how to obtain access to the VH toolkit platform
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "How do I get access to the VH Toolkit?"
+      - intent: "How to access the Virtual Human Toolkit?"
+      - intent: "Do I need to sign-up to get access to the VH toolkit?"
+    steps:
+      - action: utter_how_to_access_vh_toolkit
+
+  virtual_humans_intro:
+    description: Flow introducing virtual humans
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "What is a virtual human?"
+      - intent: "What are virtual humans?"
+      - intent: "Can you tell me more about virtual humans?"
+      - intent: "Can you tell what a virtual human is?"
+    steps:
+      - action: utter_virtualhumans_intro
+  
+  ride_current_users:
+    description: Flow describing the current users of RIDE
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "Who are the current users of RIDE?"
+      - intent: "Who uses RIDE?"
+      - intent: "Who are the sponsors?"
+      - intent: "Who are the collaborators?"
+    steps:
+      - action: utter_ride_sponsors
+
+  unknown_conversation:
+    description: Conversation redirection flow for topics that are out of the domain of the rasa chatbot
+    if: "slots.conv_status is True"
+    steps:
+      - action: utter_redirect
+  
+  acknowledge_user:
+    description: acknowledge the user when they are satisfied with your answer
+    nlu_trigger:
+      - intent: "That's great"
+      - intent: "Very cool"
+      - intent: "That's fascinating"
+      - intent: "Awesome"
+      - intent: "Excellent"
+    steps:
+      - action: utter_acknowledge
+
+  end_session:
+    description: end the user session
+    if: "slots.conv_status is True"
+    nlu_trigger:
+      - intent: "Goodbye"
+      - intent: "Bye"
+      - intent: "No, I'm good"
+      - intent: "I'm good"
+    steps:
+      - action: action_set_conv_inactive
+      - action: utter_exit
+
+  pattern_search:
+    description: handle a knowledge-based question or request
+    name: pattern search
+    steps:
+      - action: action_trigger_search
+  
+  # greet_user:
+  #   description: Greet user & introduce yourself
+  #   steps:
+  #     - action: utter_greet
+  #     # - link: collect_personal_details
+  #     - link: transfer_money
+  
+  # transfer_money:
+  #   description: This flow lets users send money to friends and family.
+  #   steps:
+  #     - collect: recipient
+  #     - collect: amount
+  #       description: the number of US dollars to send
+  #     - action: action_do_sufficient_funds
+  #       next:
+  #         - if: not slots.has_sufficient_funds
+  #           then:
+  #             - action: utter_insufficient_funds
+  #               next: END
+  #         - else: final_confirmation
+  #     - collect: final_confirmation
+  #       id: final_confirmation
+  #       next:
+  #         - if: not slots.final_confirmation
+  #           then:
+  #             - action: utter_transfer_cancelled
+  #               next: END
+  #         - else: transfer_successful
+  #     - action: utter_transfer_complete
+  #       id: transfer_successful
+
+###########################################################################
+
+# flows:
+#   greet_user:
+#     description: greet user & brief them about BattleBuddy
+#     nlu_trigger:
+#       - intent: "Hi tanbot"
+#     steps:
+#       - action: set_conv_active
+#       - action: utter_greet
+#       - collect: user_consent
+#         next:
+#           - if: "slots.user_consent is true and slots.conv_status is true"
+#             then:
+#               - action: utter_proceed
+#               - link: collect_personal_details
+#           - else:
+#             - link: end_session
+
+# # flows:
+# #   greet_user:
+# #     description: greet user & brief them about BattleBuddy
+# #     nlu_trigger:
+# #       - intent: "Hi tanbot"
+# #     steps:
+# #       - action: set_conv_active
+# #       - action: utter_greet
+# #       - collect: user_consent
+# #         next:
+# #           - conditions:
+# #               - slot_was_set:
+# #                   - user_consent: true
+# #                   - conv_status: true
+# #             steps:
+# #               - action: utter_proceed
+# #               - link: collect_personal_details
+# #           - else:
+# #               - link: end_session
+  
+#   collect_personal_details:
+#     description: gather personal details from the user
+#     if: "slots.conv_status is true"
+#     steps:
+#       - action: utter_ask_details
+#       - collect: user_name
+#         description: name of a person
+#       - collect: age
+#         description: user's age in years
+#       - action: split_user_name
+#       - link: menu_prompt
+  
+#   menu_prompt:
+#     description: ask the user what activity they want to do if first_name is set
+#     if: "slots.conv_status is true and slots.first_name"
+#     steps:
+#       - action: utter_ask_activity
+#         next: END
+
+#   perform_meditation:
+#     description: perform meditation activity for the user
+#     if: "slots.conv_status is true and slots.first_name"
+#     steps:
+#       - action: utter_meditate
+#       - action: utter_meditate_url
+#         next: END
+  
+#   pattern_search:
+#     description: handle a knowledge-based question or request
+#     if: "slots.conv_status is true"
+#     name: pattern search
+#     steps:
+#       - action: action_trigger_search
+  
+#   arbitrary_input:
+#     description: handle any unexpected inputs from the user
+#     steps:
+#       - action: utter_apology
+#         next: END
+
+#   end_session:
+#     description: end a user session
+#     if: "slots.conv_status is true"
+#     nlu_trigger:
+#       - intent: "Goodbye"
+#       - intent: "Thank you"
+#     steps:
+#       - action: set_conv_inactive
+#       - action: utter_no_proceed_exit
+#         next: END

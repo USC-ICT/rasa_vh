@@ -1,0 +1,159 @@
+version: "3.1"
+
+actions:
+  - action_do_sufficient_funds
+  - action_set_conv_active
+  - action_set_conv_inactive
+
+slots:
+  # recipient:
+  #   type: text
+  #   mappings:
+  #     - type: from_llm
+  # amount:
+  #   type: float
+  #   mappings:
+  #     - type: from_llm
+  # final_confirmation:
+  #   type: bool
+  #   mappings:
+  #     - type: from_llm
+  # has_sufficient_funds:
+  #   type: bool
+  #   mappings:
+  #     - type: custom
+
+  # username:
+  #   type: text
+  #   mappings:
+  #     - type: from_llm
+  conv_status:
+    type: bool
+    mappings:
+      - type: custom
+    initial_value: False
+
+responses:
+  utter_greet:
+    - text: "Hello there! It's so nice to see you. I am John, a representative of the Virtual Human Toolkit. I can help answer any questions you might have about the Virtual Human toolkit or RIDE. What would you like to know?"
+  # utter_ask_username:
+  #   - text: "What's your name?"
+  # utter_greet_user:
+  #   - text: "Pleasure to meet you, {username}! I can help answer any questions you might have about the Virtual Human toolkit or RIDE. What would you like to know?"
+  # utter_username_fetch_error:
+  #   - text: "I didn't quite catch that. Could you say that one more time?"
+  utter_acknowledge:
+    - text: "I'm happy that you found my reply useful. Is there anything else you would like to know?"
+    - text: "I'm glad my response was helpful. Do you have any other questions?"
+    - text: "Happy to hear my response was useful! What else can I help with?"
+  utter_exit:
+    - text: "It was nice talking to you. Goodbye!"
+    - text: "It was a pleasure speaking with you. Bye for now!"
+    - text: "It was great chatting with you. Goodbye!"
+  utter_redirect:
+    - text: "That's something I'm not too sure about. I'd suggest that you visit the RIDE website at ride.i-c-t.usc.e-d-u; or, you could also reach out to Arno Hartholt at hartholt@i-c-t.usc.e-d-u"
+    - text: "That's a bit outside my expertise. You could explore the RIDE website at ride.i-c-t.usc.e-d-u for details, or get in touch with Arno Hartholt at hartholt@i-c-t.usc.e-d-u"
+    - text: "I'm not entirely sure about that. You might want to check out the RIDE website at ride.i-c-t.usc.e-d-u, or consider contacting Arno Hartholt directly at hartholt@i-c-t.usc.e-d-u"
+  utter_ride_capabilities:
+    - text: "RIDE serves as a rapid prototyping testbed for research and development, currently offering capabilities like One World Terrain, speech recognition, and cognitive behavior modeling. Future enhancements will include expression recognition via computer vision, advanced logging, and natural language processing. RIDE also plans to incorporate a full suite of A-R and V-R interfaces, such as eye tracking, along with tools for human research and generative A-I services. These developments aim to establish a new standard in smart, adaptive training experiences."
+  utter_ride_intro:
+    - text: "The Rapid Integration & Development Environment is a simulation platform that accelerates development for the Army's Synthetic Training Environment and Department of Defense needs. It features a user-friendly drag-and-drop interface for integrating tools like One World Terrain and A-I behaviors. Currently operating on Unity, RIDE is also adaptable to other engines, such as Unreal. Its unified codebase and reusable components support rapid sharing and iteration, fostering innovation in training."
+    - text: "RIDE, the Rapid Integration & Development Environment, is a cutting-edge simulation platform for rapid prototyping and development for the Army's Synthetic Training Environment. It integrates essential tools via an intuitive drag-and-drop interface, facilitating the incorporation of elements like N P C placements and A-I behaviors. While it primarily runs on Unity, it can easily transition to other engines like Unreal. RIDE's shared codebase and reusable components promote quick sharing and iteration."
+    - text: "The Rapid Integration & Development Environment is a simulation tool designed to speed up prototyping for the Army's Synthetic Training Environment and Department of Defense initiatives. It offers a drag-and-drop interface for integrating features such as One World Terrain and A-I behaviors. Although it currently operates on Unity, RIDE's scalable design allows easy porting to engines like Unreal. Its unified codebase and reusable components enable rapid sharing and optimization."
+  utter_ride_abbreviation:
+    - text: "RIDE stands for Rapid Integration & Development Environment. It is a research and development rapid prototyping testbed that uses real-time 3-D game engines."
+  utter_how_to_access:
+    - text: "To gain access to the RIDE platform, please visit our website at ride.i-c-t.usc.e-d-u; Navigate to the 'Getting Started' section and select 'How to Obtain'. Choose an option amongst 'Government Purpose Rights', 'Academic' or 'Commercial' that best represents your organization, & we will take it from there"
+  utter_vhtoolkit_intro:
+    - text: "The Virtual Human Toolkit extends the RIDE platform with features like real-time speech recognition, natural language processing, and audio-visual sensing. Initially launched in 2009 as a collection of modules, it has evolved into a robust toolkit for developing virtual human conversational characters. This latest version equips researchers and developers with powerful tools for immersive virtual experiences."
+    - text: "The V-H Toolkit enhances the RIDE platform with features such as real-time speech recognition, natural language processing, and audio-visual sensing. Since its 2009 launch, it has transformed from modular components into a comprehensive solution for creating virtual human characters. The latest iteration empowers researchers and developers to craft engaging interactive conversations."
+    - text: "The Virtual Human Toolkit builds on the RIDE platform, featuring real-time speech recognition, natural language processing, and audio-visual sensing. Launched in 2009, it has evolved from modules and libraries into a sophisticated resource for researchers and developers. The current version offers tools for creating dynamic virtual human characters."
+    - text: "The V-H Toolkit is an advanced extension of the RIDE platform, incorporating features like real-time speech recognition, natural language processing, and audio-visual sensing for developing virtual human characters. Since its introduction in 2009, it has significantly evolved to provide researchers and developers with essential resources for engaging virtual interactions."
+  utter_virtualhumans_intro:
+    - text: "Virtual humans are embodied agents capable of conversation, employing technologies like speech recognition, natural language processing, audio-visual sensing, text-to-speech generation, and the realization of nonverbal behaviors."
+    - text: "Virtual humans are embodied conversational agents that use speech recognition, natural language processing, audio-visual sensing, text-to-speech generation, and nonverbal behavior generation and realization."
+  utter_how_to_access_vh_toolkit:
+    - text: "The VHToolkit is available free of cost for the academic research community. Please visit v-h-toolkit.i-c-t.usc.e-d-u, Navigate to the 'Download' section and fill up the form on this page to request a download. If you are interested in a commercial license, drop us an email at v-h-toolkit@i-c-t.usc.e-d-u"
+  utter_ride_sponsors:
+    - text: "A few of our sponsors & collaborators include the U.S. Army Synthetic Training Environment, The Army Research Laboratory, Lockheed Martin, Naval Surface Warfare Center, USMA West Point and Unity Technologies, among several others. For a full list of sponsors and collaborators, please visit the RIDE website at ride.i-c-t.usc.e-d-u"
+  utter_temp:
+    - text: "Hi there! This is TanBot"
+
+################################################## 
+  # utter_ask_recipient:
+  #   - text: "Who would you like to send money to?"
+  utter_ask_amount:
+    - text: "How much money would you like to send?"
+  # utter_transfer_complete:
+  #   - text: "All done. {amount} has been sent to {recipient}."
+  # utter_ask_final_confirmation:
+  #   - text: "Please confirm: you want to transfer {amount} to {recipient}?"
+  # utter_transfer_cancelled:
+  #   - text: "Your transfer has been cancelled."
+  # utter_insufficient_funds:
+  #   - text: "You do not have enough funds to make this transaction."
+
+  # Override Default Conversation Repairs
+  utter_can_do_something_else:
+    - text: ""
+  utter_flow_continue_interrupted:
+    - text: ""
+
+########################################################################
+
+# slots:
+#   user_consent:
+#     type: bool
+#     mappings:
+#       - type: from_llm
+#   user_name:
+#     type: text
+#     mappings:
+#       - type: from_llm
+#   first_name:
+#     type: text
+#   last_name:
+#     type: text
+#   age:
+#     type: text
+#     mappings:
+#       - type: from_llm
+#   conv_status:
+#     type: bool
+
+# actions:
+#   - split_user_name
+#   - set_conv_active
+#   - set_conv_inactive
+
+# responses:
+#   # Override Default Conversation Repairs
+#   utter_can_do_something_else:
+#     - text: ""
+#   utter_flow_continue_interrupted:
+#     - text: ""
+#   utter_greet:
+#     - text: "Hello there! It's so nice to see you. I'm TanBot. I am a dedicated assistant that will help you maximize your gains from the BattleBuddy app. Shall we get started?"
+#   utter_ask_user_consent:
+#     - text: ""
+#   utter_proceed:
+#     - text: "Excellent choice! Let's proceed."
+#   utter_no_proceed_exit:
+#     - text: "Pleasure talking to you. Goodbye!"
+#   utter_ask_details:
+#     - text: "I will need just a few things to get started."
+#   utter_ask_user_name:
+#     - text: "What is your first & last name?"
+#   utter_ask_age:
+#     - text: "What is your age? (In years)"
+  
+#   utter_ask_activity:
+#     - text: "Great {first_name}! We are all set now. What activity would you like to do?"
+  
+#   utter_meditate:
+#     - text: "Please use this link to get started with a guided meditation session."
+#   utter_meditate_url:
+#     - text: "https://youtu.be/WHU2sjyD5MM?si=pyLlxnAWH9OY8-4r"
+  
+#   utter_apology:
+#     - text: "I'm sorry but I do not understand."
